@@ -52,10 +52,7 @@ function GiftCard({
 
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex items-end justify-between gap-3 border-b-2 border-dashed border-ink/15 pb-3">
-          <div>
-            <h3 className="brand-caps text-2xl leading-none sm:text-[1.7rem]">Set {gift.code}</h3>
-            <p className="mt-1.5 text-sm text-ink-soft">{gift.name}</p>
-          </div>
+          <h3 className="text-xl font-bold leading-snug">{gift.name}</h3>
           <p className="shrink-0 text-2xl font-bold leading-none text-tomato">
             ฿{formatPrice(gift.price)}
           </p>
