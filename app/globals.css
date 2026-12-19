@@ -86,3 +86,19 @@ body {
     linear-gradient(225deg, var(--ink) 25%, transparent 25%) -7px 0 / 14px 14px;
   opacity: 0.85;
 }
+
+/* โลโก้ตัวอักษร Cosmos & Harmony */
+.logo {
+  font-family: var(--nf-display), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1.05;
+}
+.logo-amp {
+  font-size: 0.62em;
+  letter-spacing: 0;
+  margin-left: 0.25em;
+  margin-top: 0.05em;
+  border-bottom: 0.12em solid currentColor;
+  line-height: 1;
+}

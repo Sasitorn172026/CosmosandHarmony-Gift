@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { fabrics, formatPrice, giftSets, lineMessageUrl, type GiftSet } from "@/lib/data";
+import { BRAND_SITE_URL, fabrics, formatPrice, giftSets, LINE_ADD_URL, LINE_ID, type GiftSet } from "@/lib/data";
 import LineButton from "./LineButton";
 
 function GiftCard({
@@ -16,7 +16,6 @@ function GiftCard({
 }) {
   const [view, setView] = useState(0);
   const [open, setOpen] = useState(false);
-  const shown = open ? gift.items : gift.items.slice(0, 3);
 
   return (
     <article
@@ -32,9 +31,6 @@ function GiftCard({
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover"
         />
-        <span className="brand-caps absolute left-3 top-3 rounded-md bg-paper/90 px-2 py-1 text-xs">
-          Set {gift.code}
-        </span>
         {gift.images.length > 1 && (
           <div className="absolute bottom-3 left-3 flex gap-1 rounded-full bg-paper/90 p-1 text-xs">
             {gift.images.map((im, i) => (
@@ -55,28 +51,33 @@ function GiftCard({
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="flex items-baseline justify-between gap-2">
-          <h3 className="font-semibold leading-snug">{gift.name}</h3>
-          <p className="shrink-0 text-xl font-bold text-tomato">
+        <div className="flex items-end justify-between gap-3 border-b-2 border-dashed border-ink/15 pb-3">
+          <div>
+            <h3 className="brand-caps text-2xl leading-none sm:text-[1.7rem]">Set {gift.code}</h3>
+            <p className="mt-1.5 text-sm text-ink-soft">{gift.name}</p>
+          </div>
+          <p className="shrink-0 text-2xl font-bold leading-none text-tomato">
             ฿{formatPrice(gift.price)}
           </p>
         </div>
-        <ul className="space-y-1 text-sm text-ink-soft">
-          {shown.map((it) => (
-            <li key={it} className="flex gap-2">
-              <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand" />
-              <span>{it}</span>
-            </li>
-          ))}
-        </ul>
-        {gift.items.length > 3 && (
-          <button
-            type="button"
-            onClick={() => setOpen((o) => !o)}
-            className="self-start text-sm font-medium underline underline-offset-4"
-          >
-            {open ? "ย่อรายการ" : `ดูครบทั้ง ${gift.items.length} รายการ`}
-          </button>
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          className="flex items-center justify-between rounded-xl bg-mist px-4 py-2.5 text-sm font-semibold transition hover:bg-sand-soft"
+        >
+          รายละเอียดสินค้า ({gift.items.length} รายการ)
+          <span aria-hidden className={`transition ${open ? "rotate-180" : ""}`}>▾</span>
+        </button>
+        {open && (
+          <ul className="space-y-1 text-sm text-ink-soft">
+            {gift.items.map((it) => (
+              <li key={it} className="flex gap-2">
+                <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand" />
+                <span>{it}</span>
+              </li>
+            ))}
+          </ul>
         )}
         <p className="text-xs text-ink-soft">ขนาดกล่อง {gift.size}</p>
         <button
@@ -96,6 +97,7 @@ function GiftCard({
 export default function GiftBuilder() {
   const [giftCode, setGiftCode] = useState<string | null>(null);
   const [fabricId, setFabricId] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const gift = giftSets.find((g) => g.code === giftCode) ?? null;
   const fabric = fabrics.find((f) => f.id === fabricId) ?? null;
@@ -107,6 +109,16 @@ export default function GiftBuilder() {
     "จำนวน: ",
     "วันที่ต้องการใช้: ",
   ].join("\n");
+
+  const copySummary = async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const selectGift = (code: string) => {
     setGiftCode(code);
@@ -135,6 +147,16 @@ export default function GiftBuilder() {
                 onSelect={() => selectGift(g.code)}
               />
             ))}
+          </div>
+          <div className="mt-10 flex justify-center">
+            <a
+              href={BRAND_SITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border-2 border-ink bg-paper px-6 py-3 font-semibold transition hover:bg-ink hover:text-paper"
+            >
+              ดูสินค้าทั้งหมดของ Cosmos &amp; Harmony ↗
+            </a>
           </div>
         </div>
       </section>
@@ -202,10 +224,20 @@ export default function GiftBuilder() {
                   </div>
                 </dl>
                 <p className="mt-2 text-xs text-ink-soft">
-                  กดปุ่มแล้วไลน์จะเปิดพร้อมข้อความสรุปนี้ เติมจำนวนและวันที่ต้องการใช้ แล้วกดส่งได้เลย
+                  กดปุ่มเพื่อเปิด LINE {LINE_ID} แล้วแจ้งชุดและลายผ้าที่เลือก พร้อมจำนวนและวันที่ต้องการใช้
+                  หรือกด &ldquo;คัดลอกรายการ&rdquo; ก่อน แล้วไปวางในแชทได้เลย
                 </p>
               </div>
-              <LineButton label="ส่งรายการนี้ทางไลน์" href={lineMessageUrl(message)} />
+              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center md:flex-col md:items-stretch">
+                <LineButton label="ส่งรายการนี้ทางไลน์" href={LINE_ADD_URL} />
+                <button
+                  type="button"
+                  onClick={copySummary}
+                  className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold transition hover:bg-sun"
+                >
+                  {copied ? "✓ คัดลอกแล้ว" : "คัดลอกรายการ"}
+                </button>
+              </div>
             </div>
           </div>
         </div>

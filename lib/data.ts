@@ -1,10 +1,7 @@
 export const LINE_ID = "@cosmosandharmony";
 export const LINE_ADD_URL = `https://line.me/R/ti/p/${LINE_ID}`;
 
-/** เปิดแชท LINE OA พร้อมพิมพ์ข้อความไว้ให้ลูกค้ากดส่ง */
-export function lineMessageUrl(text: string) {
-  return `https://line.me/R/oaMessage/${encodeURIComponent(LINE_ID)}/?${encodeURIComponent(text)}`;
-}
+export const BRAND_SITE_URL = "https://cosmosandharmony.com/";
 
 export type GiftSet = {
   code: string;

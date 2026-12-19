@@ -1,7 +1,7 @@
 import Image from "next/image";
 import GiftBuilder from "@/components/GiftBuilder";
 import LineButton, { LineIcon } from "@/components/LineButton";
-import { LINE_ADD_URL, LINE_ID } from "@/lib/data";
+import { BRAND_SITE_URL, LINE_ADD_URL, LINE_ID } from "@/lib/data";
 
 const highlights = [
   {
@@ -71,10 +71,12 @@ const faqs = [
 
 function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`brand-caps inline-block leading-tight ${className}`}>
-      Cosmos <span className="text-tomato">&amp;</span>
-      <br />
-      Harmony
+    <span className={`logo inline-flex flex-col ${className}`}>
+      <span className="flex items-start">
+        COSMOS
+        <span className="logo-amp">&amp;</span>
+      </span>
+      <span>HARMONY</span>
     </span>
   );
 }
@@ -85,7 +87,7 @@ export default function Home() {
       {/* แถบบน */}
       <header className="sticky top-0 z-30 border-b border-ink/10 bg-mist/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
-          <a href="#top" className="text-[11px] sm:text-xs" aria-label="Cosmos & Harmony หน้าแรก">
+          <a href="#top" className="text-[17px] sm:text-xl" aria-label="Cosmos & Harmony หน้าแรก">
             <Logo />
           </a>
           <nav className="hidden items-center gap-6 text-sm md:flex">
@@ -93,6 +95,9 @@ export default function Home() {
             <a href="#fabrics" className="hover:underline">ลายผ้า</a>
             <a href="#faq" className="hover:underline">คำถาม</a>
             <a href="#contact" className="hover:underline">ติดต่อ</a>
+            <a href={BRAND_SITE_URL} target="_blank" rel="noopener noreferrer" className="hover:underline">
+              เว็บไซต์หลัก ↗
+            </a>
           </nav>
           <LineButton size="sm" />
         </div>
@@ -302,6 +307,12 @@ export default function Home() {
             <LineIcon className="h-5 w-5 text-line" />
             LINE: {LINE_ID}
           </a>
+          <p className="mt-6 text-sm">
+            ดูสินค้าอื่น ๆ ของแบรนด์ได้ที่{" "}
+            <a href={BRAND_SITE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+              cosmosandharmony.com
+            </a>
+          </p>
         </div>
       </section>
 
@@ -309,7 +320,7 @@ export default function Home() {
       <footer className="bg-ink px-5 py-12 text-paper sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <Logo className="text-sm" />
+            <Logo className="text-2xl" />
             <p className="hand mt-3 text-2xl text-sun">Discover the Universe Within You</p>
           </div>
           <div className="text-sm text-paper/70">
@@ -317,6 +328,12 @@ export default function Home() {
               LINE:{" "}
               <a href={LINE_ADD_URL} target="_blank" rel="noopener noreferrer" className="underline">
                 {LINE_ID}
+              </a>
+            </p>
+            <p className="mt-1">
+              ดูสินค้าทั้งหมด:{" "}
+              <a href={BRAND_SITE_URL} target="_blank" rel="noopener noreferrer" className="underline">
+                cosmosandharmony.com
               </a>
             </p>
             <p className="mt-1">© 2026 Cosmos &amp; Harmony</p>

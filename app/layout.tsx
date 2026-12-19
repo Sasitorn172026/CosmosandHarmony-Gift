@@ -11,7 +11,7 @@ const thai = Anuphan({
 const display = Montserrat({
   variable: "--nf-display",
   subsets: ["latin"],
-  weight: ["500", "700", "800"],
+  weight: ["400", "500", "700", "800"],
 });
 
 const hand = Reenie_Beanie({
