@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
+/* สีและฟอนต์ของแบรนด์ (ตาม CI Cosmos & Harmony) — แก้ที่นี่ที่เดียว */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sand: #d2c6a5;
+  --sand-soft: #e9e2cf;
+  --paper: #ffffff;
+  --mist: #f5f4ef;
+  --ink: #111111;
+  --ink-soft: #4a4744;
+  --sun: #ecea5e;
+  --tomato: #e8392a;
+  --sky: #6cc7da;
+  --rose: #e37db8;
+  --navy: #213a7c;
+  --line-green: #06c755;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sand: var(--sand);
+  --color-sand-soft: var(--sand-soft);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-sun: var(--sun);
+  --color-tomato: var(--tomato);
+  --color-sky: var(--sky);
+  --color-rose: var(--rose);
+  --color-navy: var(--navy);
+  --color-line: var(--line-green);
+
+  --font-sans: var(--nf-thai), var(--nf-display), system-ui, sans-serif;
+  --font-display: var(--nf-display), var(--nf-thai), sans-serif;
+  --font-hand: var(--nf-hand), cursive;
+
+  /* ขนาดตัวอักษร */
+  --text-hero: clamp(2rem, 6vw, 3.75rem);
+  --text-hero--line-height: 1.25;
+  --text-title: clamp(1.6rem, 4vw, 2.5rem);
+  --text-title--line-height: 1.3;
+  --text-lead: clamp(1.05rem, 2.2vw, 1.25rem);
+  --text-lead--line-height: 1.75;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--nf-thai), sans-serif;
+  line-height: 1.7;
+}
+
+/* ตัวอักษรหัวข้อภาษาอังกฤษแบบโลโก้ (ตัวใหญ่ กว้าง ห่าง) */
+.brand-caps {
+  font-family: var(--nf-display), sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hand {
+  font-family: var(--nf-hand), cursive;
+  line-height: 1.1;
+}
+
+/* กรอบแบบแสตมป์ไปรษณีย์ (จาก CI) */
+.stamp {
+  --edge: var(--sand);
+  padding: 10px;
+  background:
+    radial-gradient(circle at 7px 7px, transparent 5px, var(--edge) 5.5px) -7px -7px / 14px 14px;
+}
+.stamp > * {
+  background: var(--paper);
+}
+
+/* เส้นลายขอบแบบซิกแซกจุด */
+.zigzag {
+  height: 14px;
+  background:
+    linear-gradient(135deg, var(--ink) 25%, transparent 25%) -7px 0 / 14px 14px,
+    linear-gradient(225deg, var(--ink) 25%, transparent 25%) -7px 0 / 14px 14px;
+  opacity: 0.85;
 }
