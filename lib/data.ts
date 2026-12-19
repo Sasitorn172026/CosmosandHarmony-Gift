@@ -2,6 +2,8 @@ export const LINE_ID = "@cosmosandharmony";
 export const LINE_ADD_URL = `https://line.me/R/ti/p/${LINE_ID}`;
 
 export const BRAND_SITE_URL = "https://cosmosandharmony.com/";
+export const FACEBOOK_URL = "https://www.facebook.com/CosmosAndHarmony/";
+export const INSTAGRAM_URL = "https://www.instagram.com/cosmosandharmony/";
 
 export type GiftSet = {
   code: string;

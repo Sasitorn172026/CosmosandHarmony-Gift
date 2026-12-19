@@ -1,6 +1,7 @@
 import Image from "next/image";
 import GiftBuilder from "@/components/GiftBuilder";
 import LineButton, { LineIcon } from "@/components/LineButton";
+import SocialLinks from "@/components/SocialLinks";
 import { BRAND_SITE_URL, LINE_ADD_URL, LINE_ID } from "@/lib/data";
 
 const highlights = [
@@ -307,6 +308,9 @@ export default function Home() {
             <LineIcon className="h-5 w-5 text-line" />
             LINE: {LINE_ID}
           </a>
+          <div className="mt-4 flex justify-center">
+            <SocialLinks />
+          </div>
           <p className="mt-6 text-sm">
             ดูสินค้าอื่น ๆ ของแบรนด์ได้ที่{" "}
             <a href={BRAND_SITE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
@@ -330,7 +334,10 @@ export default function Home() {
                 {LINE_ID}
               </a>
             </p>
-            <p className="mt-1">
+            <div className="mt-3">
+              <SocialLinks variant="dark" />
+            </div>
+            <p className="mt-3">
               ดูสินค้าทั้งหมด:{" "}
               <a href={BRAND_SITE_URL} target="_blank" rel="noopener noreferrer" className="underline">
                 cosmosandharmony.com
