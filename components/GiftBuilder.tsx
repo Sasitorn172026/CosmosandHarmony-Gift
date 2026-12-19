@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { BRAND_SITE_URL, fabrics, formatPrice, giftSets, LINE_ADD_URL, LINE_ID, type GiftSet } from "@/lib/data";
+import { BRAND_SITE_URL, fabrics, formatPrice, giftSets, LINE_ADD_URL, type GiftSet } from "@/lib/data";
+import { itemText, useLang } from "@/lib/i18n";
 import LineButton from "./LineButton";
 
 function GiftCard({
@@ -16,6 +17,8 @@ function GiftCard({
 }) {
   const [view, setView] = useState(0);
   const [open, setOpen] = useState(false);
+  const { t, lang } = useLang();
+  const label = (k: "wrap" | "box") => (k === "wrap" ? t.gifts.wrap : t.gifts.box);
 
   return (
     <article
@@ -26,7 +29,7 @@ function GiftCard({
       <div className="relative aspect-square bg-sand-soft">
         <Image
           src={gift.images[view].src}
-          alt={`${gift.name} แบบ${gift.images[view].label}`}
+          alt={`${gift.name} (${label(gift.images[view].kind)})`}
           fill
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover"
@@ -43,7 +46,7 @@ function GiftCard({
                   view === i ? "bg-ink text-paper" : "text-ink"
                 }`}
               >
-                {im.label}
+                {label(im.kind)}
               </button>
             ))}
           </div>
@@ -63,7 +66,7 @@ function GiftCard({
           aria-expanded={open}
           className="flex items-center justify-between rounded-xl bg-mist px-4 py-2.5 text-sm font-semibold transition hover:bg-sand-soft"
         >
-          รายละเอียดสินค้า ({gift.items.length} รายการ)
+          {t.gifts.details(gift.items.length)}
           <span aria-hidden className={`transition ${open ? "rotate-180" : ""}`}>▾</span>
         </button>
         {open && (
@@ -71,12 +74,12 @@ function GiftCard({
             {gift.items.map((it) => (
               <li key={it} className="flex gap-2">
                 <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand" />
-                <span>{it}</span>
+                <span>{itemText(it, lang)}</span>
               </li>
             ))}
           </ul>
         )}
-        <p className="text-xs text-ink-soft">ขนาดกล่อง {gift.size}</p>
+        <p className="text-xs text-ink-soft">{t.gifts.boxSize} {gift.size}</p>
         <button
           type="button"
           onClick={onSelect}
@@ -84,7 +87,7 @@ function GiftCard({
             selected ? "bg-ink text-paper" : "hover:bg-sun"
           }`}
         >
-          {selected ? "✓ เลือกชุดนี้แล้ว" : "เลือกชุดนี้"}
+          {selected ? t.gifts.chosen : t.gifts.choose}
         </button>
       </div>
     </article>
@@ -95,16 +98,20 @@ export default function GiftBuilder() {
   const [giftCode, setGiftCode] = useState<string | null>(null);
   const [fabricId, setFabricId] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
+  const { t, lang } = useLang();
+  const S = t.summary;
+  const fabricName = (f: (typeof fabrics)[number]) => (lang === "en" ? f.nameEn : f.name);
+  const fabricType = (f: (typeof fabrics)[number]) => (lang === "en" ? f.typeEn : f.type);
 
   const gift = giftSets.find((g) => g.code === giftCode) ?? null;
   const fabric = fabrics.find((f) => f.id === fabricId) ?? null;
 
   const message = [
-    "สวัสดีค่ะ สนใจชุดของขวัญ Cosmos & Harmony",
-    gift ? `ชุดที่เลือก: ${gift.name} (${formatPrice(gift.price)} บาท)` : "ชุดที่เลือก: ยังไม่ได้เลือก",
-    fabric ? `ลายผ้า: ${fabric.name} (${fabric.type})` : "ลายผ้า: ยังไม่ได้เลือก",
-    "จำนวน: ",
-    "วันที่ต้องการใช้: ",
+    S.msgIntro,
+    `${S.msgSet}: ${gift ? `${gift.name} (${formatPrice(gift.price)} ${S.baht})` : S.none}`,
+    `${S.msgFabric}: ${fabric ? `${fabricName(fabric)} (${fabricType(fabric)})` : S.none}`,
+    `${S.msgQty}: `,
+    `${S.msgDate}: `,
   ].join("\n");
 
   const copySummary = async () => {
@@ -130,11 +137,8 @@ export default function GiftBuilder() {
       <section id="gifts" className="scroll-mt-20 px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto max-w-6xl">
           <p className="brand-caps text-xs text-ink-soft">Corporate Gifts</p>
-          <h2 className="mt-2 text-title font-bold">ชุดของขวัญและราคา</h2>
-          <p className="mt-3 max-w-2xl text-ink-soft">
-            ราคาต่อชุด (บาท) ทุกชุดห่อด้วยผ้าแบบ Furoshiki กด &ldquo;ห่อผ้า / ในกล่อง&rdquo; เพื่อดูรูปทั้งสองแบบ
-            แล้วกด &ldquo;เลือกชุดนี้&rdquo; เพื่อไปเลือกลายผ้าต่อ
-          </p>
+          <h2 className="mt-2 text-title font-bold">{t.gifts.title}</h2>
+          <p className="mt-3 max-w-2xl text-ink-soft">{t.gifts.desc}</p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {giftSets.map((g) => (
               <GiftCard
@@ -152,7 +156,7 @@ export default function GiftBuilder() {
               rel="noopener noreferrer"
               className="rounded-full border-2 border-ink bg-paper px-6 py-3 font-semibold transition hover:bg-ink hover:text-paper"
             >
-              ดูสินค้าทั้งหมดของ Cosmos &amp; Harmony ↗
+              {t.gifts.seeAll}
             </a>
           </div>
         </div>
@@ -162,11 +166,8 @@ export default function GiftBuilder() {
       <section id="fabrics" className="scroll-mt-20 bg-sand px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto max-w-6xl">
           <p className="brand-caps text-xs text-ink/70">Choose your fabric</p>
-          <h2 className="mt-2 text-title font-bold">เลือกลายผ้าห่อของขวัญ</h2>
-          <p className="mt-3 max-w-2xl text-ink/80">
-            ผ้าทุกผืนนำกลับไปใช้ต่อได้ เป็นผ้าห่อของ ผ้าเช็ดอเนกประสงค์ หรือผ้าตกแต่งบ้าน
-            แตะที่ลายที่ชอบ แล้วส่งรายการทางไลน์ได้เลย
-          </p>
+          <h2 className="mt-2 text-title font-bold">{t.fabrics.title}</h2>
+          <p className="mt-3 max-w-2xl text-ink/80">{t.fabrics.desc}</p>
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {fabrics.map((f) => {
               const active = f.id === fabricId;
@@ -183,7 +184,7 @@ export default function GiftBuilder() {
                   <div className="relative aspect-square">
                     <Image
                       src={f.src}
-                      alt={`ผ้า${f.name}`}
+                      alt={`${t.fabrics.alt}${fabricName(f)}`}
                       fill
                       sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                       className="object-cover"
@@ -195,8 +196,8 @@ export default function GiftBuilder() {
                     )}
                   </div>
                   <div className="p-3">
-                    <p className="text-sm font-semibold leading-snug">{f.name}</p>
-                    <p className="text-xs text-ink-soft">{f.type}</p>
+                    <p className="text-sm font-semibold leading-snug">{fabricName(f)}</p>
+                    <p className="text-xs text-ink-soft">{fabricType(f)}</p>
                   </div>
                 </button>
               );
@@ -210,29 +211,26 @@ export default function GiftBuilder() {
                 <p className="hand text-3xl text-tomato">My gift note</p>
                 <dl className="mt-3 grid gap-1 text-sm sm:text-base">
                   <div className="flex gap-2">
-                    <dt className="text-ink-soft">ชุดของขวัญ:</dt>
+                    <dt className="text-ink-soft">{S.set}</dt>
                     <dd className="font-semibold">
-                      {gift ? `${gift.name} · ฿${formatPrice(gift.price)}` : "ยังไม่ได้เลือก"}
+                      {gift ? `${gift.name} · ฿${formatPrice(gift.price)}` : S.none}
                     </dd>
                   </div>
                   <div className="flex gap-2">
-                    <dt className="text-ink-soft">ลายผ้า:</dt>
-                    <dd className="font-semibold">{fabric ? fabric.name : "ยังไม่ได้เลือก"}</dd>
+                    <dt className="text-ink-soft">{S.fabric}</dt>
+                    <dd className="font-semibold">{fabric ? fabricName(fabric) : S.none}</dd>
                   </div>
                 </dl>
-                <p className="mt-2 text-xs text-ink-soft">
-                  กดปุ่มเพื่อเปิด LINE {LINE_ID} แล้วแจ้งชุดและลายผ้าที่เลือก พร้อมจำนวนและวันที่ต้องการใช้
-                  หรือกด &ldquo;คัดลอกรายการ&rdquo; ก่อน แล้วไปวางในแชทได้เลย
-                </p>
+                <p className="mt-2 max-w-xl text-xs text-ink-soft">{S.note}</p>
               </div>
               <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center md:flex-col md:items-stretch">
-                <LineButton label="ส่งรายการนี้ทางไลน์" href={LINE_ADD_URL} />
+                <LineButton label={S.send} href={LINE_ADD_URL} />
                 <button
                   type="button"
                   onClick={copySummary}
                   className="rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold transition hover:bg-sun"
                 >
-                  {copied ? "✓ คัดลอกแล้ว" : "คัดลอกรายการ"}
+                  {copied ? S.copied : S.copy}
                 </button>
               </div>
             </div>

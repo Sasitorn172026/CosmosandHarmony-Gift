@@ -11,13 +11,13 @@ export type GiftSet = {
   price: number;
   items: string[];
   size: string;
-  images: { src: string; label: string }[];
+  images: { src: string; kind: "wrap" | "box" }[];
 };
 
 const img = (code: string, kinds: ("wrap" | "box")[]) =>
   kinds.map((k) => ({
     src: `/images/gifts/gift-${code.toLowerCase()}-${k}.jpg`,
-    label: k === "wrap" ? "ห่อผ้า" : "ในกล่อง",
+    kind: k,
   }));
 
 export const giftSets: GiftSet[] = [
@@ -143,17 +143,17 @@ export const giftSets: GiftSet[] = [
   },
 ];
 
-export type Fabric = { id: number; name: string; type: string; src: string };
+export type Fabric = { id: number; name: string; type: string; nameEn: string; typeEn: string; src: string };
 
 export const fabrics: Fabric[] = [
-  { id: 1, name: "ลายบ้านอินเดียแดง", type: "ผ้าฝ้าย" },
-  { id: 2, name: "ลายดอกไม้ สีพีช-ฟ้า", type: "ผ้าสาลู 2 ชั้น" },
-  { id: 3, name: "ลายดอกไม้ สีกรม-แดง", type: "ผ้าฝ้าย" },
-  { id: 4, name: "ลายปลา", type: "ผ้าสาลู 2 ชั้น" },
-  { id: 5, name: "ลายดอกไม้เล็ก", type: "ผ้าสาลู 2 ชั้น" },
-  { id: 6, name: "ลายเส้น", type: "ผ้าฝ้าย" },
-  { id: 7, name: "ลาย Cosmos & Harmony (ไอคอน)", type: "ผ้า Cotton" },
-  { id: 8, name: "ลาย Cosmos & Harmony (วงกลม)", type: "ผ้า Cotton" },
+  { id: 1, name: "ลายบ้านอินเดียแดง", type: "ผ้าฝ้าย", nameEn: "Red teepee print", typeEn: "Cotton" },
+  { id: 2, name: "ลายดอกไม้ สีพีช-ฟ้า", type: "ผ้าสาลู 2 ชั้น", nameEn: "Peach & blue floral", typeEn: "Double-layer muslin" },
+  { id: 3, name: "ลายดอกไม้ สีกรม-แดง", type: "ผ้าฝ้าย", nameEn: "Navy & red floral", typeEn: "Cotton" },
+  { id: 4, name: "ลายปลา", type: "ผ้าสาลู 2 ชั้น", nameEn: "Fish print", typeEn: "Double-layer muslin" },
+  { id: 5, name: "ลายดอกไม้เล็ก", type: "ผ้าสาลู 2 ชั้น", nameEn: "Small floral", typeEn: "Double-layer muslin" },
+  { id: 6, name: "ลายเส้น", type: "ผ้าฝ้าย", nameEn: "Stripes", typeEn: "Cotton" },
+  { id: 7, name: "ลาย Cosmos & Harmony (ไอคอน)", type: "ผ้า Cotton", nameEn: "Cosmos & Harmony icons", typeEn: "Cotton" },
+  { id: 8, name: "ลาย Cosmos & Harmony (วงกลม)", type: "ผ้า Cotton", nameEn: "Cosmos & Harmony circle", typeEn: "Cotton" },
 ].map((f) => ({ ...f, src: `/images/fabrics/fabric-${f.id}.jpg` }));
 
-export const formatPrice = (n: number) => n.toLocaleString("th-TH");
+export const formatPrice = (n: number) => n.toLocaleString("en-US");
